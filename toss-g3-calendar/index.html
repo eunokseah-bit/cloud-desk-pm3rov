@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F2F4F6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101214" media="(prefers-color-scheme: dark)">
+<title>2028 입시 캘린더</title>
+<style>
+:root{
+  --bg:#F2F4F6; --card:#FFFFFF; --fill:#F2F4F6; --line:#E8EBEE; --line2:#DDE2E8;
+  --ink:#191F28; --ink2:#4E5968; --ink3:#8B95A1;
+  --blue:#3182F6; --blue-soft:#E8F1FE; --blue-ink:#1B64DA;
+  --red:#F04452; --green:#0E9F6E;
+  --c-exam:#3182F6; --c-susi:#F2762E; --c-jeongsi:#7C5CFF; --c-mine:#12A67C;
+  --exam-soft:#E8F1FE; --susi-soft:#FEF0E6; --jeongsi-soft:#EFEBFF; --mine-soft:#E5F7F0;
+  --ticket-a:#232A33; --ticket-b:#14181D;
+  --press:#F6F7F9;
+  --shadow:0 2px 12px -6px rgba(25,31,40,.14);
+  --tabbar:rgba(255,255,255,.94);
+  --s1:#3182F6;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#101214; --card:#1A1D21; --fill:#23262B; --line:#282C32; --line2:#343941;
+    --ink:#F2F4F6; --ink2:#B4BCC6; --ink3:#79828D;
+    --blue:#4E93F8; --blue-soft:#16294A; --blue-ink:#8FB8F9;
+    --red:#FF6B76; --green:#2DD4A0;
+    --c-exam:#5B9DF9; --c-susi:#FF9152; --c-jeongsi:#A48CFF; --c-mine:#2DD4A0;
+    --exam-soft:#16294A; --susi-soft:#3A2418; --jeongsi-soft:#282040; --mine-soft:#152E27;
+    --ticket-a:#272D36; --ticket-b:#171B21;
+    --press:#212429;
+    --shadow:none;
+    --tabbar:rgba(24,27,31,.94);
+    --s1:#4E93F8;
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Helvetica Neue",Arial,system-ui,sans-serif;
+  font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased;
+  font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;
+  overscroll-behavior-y:contain;
+}
+body.lock{overflow:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+h1,h2,h3,p{margin:0}
+em{font-style:normal}
+
+.app{max-width:560px;margin:0 auto;padding-top:env(safe-area-inset-top);padding-bottom:calc(96px + env(safe-area-inset-bottom));min-height:100vh;min-height:100dvh}
+.screen{display:none;padding:0 20px}
+.screen.on{display:block}
+
+/* ---------- header ---------- */
+.head{padding:20px 0 14px}
+.head h1{margin:0;font-size:26px;line-height:1.25;font-weight:800;letter-spacing:-.035em}
+.head .sub{margin:6px 0 0;font-size:13px;color:var(--ink3);font-weight:600;letter-spacing:-.01em}
+
+/* ---------- ticket (수험표) ---------- */
+.ticket{
+  position:relative;color:#fff;border-radius:22px;padding:18px 20px 16px;
+  background:linear-gradient(155deg,var(--ticket-a) 0%,var(--ticket-b) 100%);
+  box-shadow:0 16px 32px -24px rgba(10,14,22,.9);overflow:hidden;
+}
+.ticket::after{
+  content:"";position:absolute;right:-64px;top:-84px;width:210px;height:210px;border-radius:50%;
+  background:radial-gradient(circle,rgba(49,130,246,.5) 0%,rgba(49,130,246,0) 70%);pointer-events:none;
+}
+.tk-top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tk-label{font-size:12.5px;font-weight:700;color:rgba(255,255,255,.6);letter-spacing:-.01em}
+.tk-pill{font-size:10.5px;font-weight:700;color:rgba(255,255,255,.86);background:rgba(255,255,255,.13);padding:4px 8px;border-radius:999px;white-space:nowrap}
+.tk-main{position:relative;display:flex;align-items:flex-end;gap:12px;margin-top:6px}
+.tk-dday{font-size:44px;line-height:1;font-weight:800;letter-spacing:-.05em}
+.tk-meta{display:flex;flex-direction:column;gap:2px;padding-bottom:5px}
+.tk-meta b{font-size:14.5px;font-weight:700;letter-spacing:-.02em}
+.tk-meta span{font-size:11.5px;font-weight:600;color:rgba(255,255,255,.56)}
+.tk-perf{position:relative;height:1px;margin:15px 0 12px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.26) 0 6px,transparent 6px 12px)}
+.tk-perf::before,.tk-perf::after{content:"";position:absolute;top:50%;width:18px;height:18px;border-radius:50%;background:var(--bg);transform:translateY(-50%)}
+.tk-perf::before{left:-29px}
+.tk-perf::after{right:-29px}
+.tk-next{position:relative;display:flex;align-items:center;gap:8px;min-width:0}
+.tk-next-label{font-size:10.5px;font-weight:800;letter-spacing:.02em;color:#8FB8F9;background:rgba(49,130,246,.18);padding:3px 7px;border-radius:6px;white-space:nowrap}
+.tk-next-title{font-size:13px;font-weight:700;color:rgba(255,255,255,.9);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1;letter-spacing:-.01em}
+.tk-next-d{font-size:12.5px;font-weight:800;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* ---------- chips ---------- */
+.chips{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin:14px -20px 0;padding:2px 20px 2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto;padding:8px 13px;border-radius:999px;background:var(--card);
+  border:1px solid var(--line);font-size:13px;font-weight:700;color:var(--ink2);
+  letter-spacing:-.01em;transition:background .12s,color .12s,border-color .12s;
+}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:active{transform:scale(.97)}
+
+/* ---------- add button ---------- */
+.add-btn{
+  display:flex;align-items:center;justify-content:center;gap:6px;width:100%;
+  margin:12px 0 4px;padding:12px;border-radius:14px;
+  border:1px dashed var(--line2);color:var(--blue);background:transparent;
+  font-size:13.5px;font-weight:700;letter-spacing:-.01em;
+}
+.add-btn:active{background:var(--press)}
+
+/* ---------- month / event list ---------- */
+.mon{display:flex;align-items:baseline;justify-content:space-between;margin:22px 0 9px}
+.mon h2{font-size:15px;font-weight:800;letter-spacing:-.02em}
+.mon span{font-size:12px;font-weight:600;color:var(--ink3)}
+.mon+.ev{margin-top:0}
+
+.ev{
+  display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;
+  background:var(--card);border-radius:16px;padding:13px 13px 13px 12px;margin-bottom:8px;
+  box-shadow:var(--shadow);position:relative;
+}
+.ev:active{background:var(--press)}
+.ev-date{flex:0 0 46px;padding-top:1px;text-align:center}
+.ev-date b{display:block;font-size:16px;font-weight:800;letter-spacing:-.045em;line-height:1.1}
+.ev-date span{display:block;font-size:11px;font-weight:700;color:var(--ink3);margin-top:2px}
+.ev-body{flex:1;min-width:0}
+.ev-title{font-size:14.5px;font-weight:700;letter-spacing:-.02em;line-height:1.35;word-break:keep-all}
+.ev-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.tag{font-size:10.5px;font-weight:700;padding:2px 6px;border-radius:5px;letter-spacing:-.01em;white-space:nowrap}
+.tag-src{background:var(--fill);color:var(--ink3)}
+.tag-exam{background:var(--exam-soft);color:var(--c-exam)}
+.tag-susi{background:var(--susi-soft);color:var(--c-susi)}
+.tag-jeongsi{background:var(--jeongsi-soft);color:var(--c-jeongsi)}
+.tag-mine{background:var(--mine-soft);color:var(--c-mine)}
+.ev-tip{margin-top:6px;font-size:12.5px;line-height:1.5;color:var(--ink3);font-weight:500;letter-spacing:-.01em;word-break:keep-all}
+.ev-next-pill{
+  display:inline-block;margin-bottom:4px;font-size:10px;font-weight:800;color:#fff;background:var(--blue);
+  padding:2px 6px;border-radius:5px;letter-spacing:.01em;
+}
+.chk{
+  flex:0 0 26px;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line2);
+  display:flex;align-items:center;justify-content:center;margin-top:2px;transition:background .12s,border-color .12s;
+}
+.chk svg{width:14px;height:14px;opacity:0;transition:opacity .12s}
+.chk.on{background:var(--blue);border-color:var(--blue)}
+.chk.on svg{opacity:1}
+.ev.done .ev-title{color:var(--ink3);text-decoration:line-through;text-decoration-thickness:1px;text-decoration-color:var(--line2)}
+.ev.done .ev-tip{opacity:.55}
+
+.empty-card{
+  background:var(--card);border-radius:16px;padding:20px 18px;text-align:center;
+  box-shadow:var(--shadow);margin-bottom:8px;
+}
+.empty-card b{display:block;font-size:14px;font-weight:700;letter-spacing:-.02em}
+.empty-card p{margin-top:5px;font-size:12.5px;color:var(--ink3);line-height:1.55;word-break:keep-all}
+.empty-card strong{font-weight:700;color:var(--ink2)}
+
+/* ---------- ad banner ---------- */
+.banner{
+  margin:22px 0 0;border-radius:14px;border:1px solid var(--line);background:var(--fill);
+  padding:16px;text-align:center;
+}
+.banner b{display:block;font-size:12.5px;font-weight:700;color:var(--ink3);letter-spacing:-.01em}
+.banner span{display:block;margin-top:3px;font-size:11px;color:var(--ink3);opacity:.8}
+.fineprint{margin:14px 2px 0;font-size:11.5px;line-height:1.55;color:var(--ink3);letter-spacing:-.01em}
+
+/* ---------- calendar ---------- */
+.calcard{background:var(--card);border-radius:20px;padding:8px 10px 12px;box-shadow:var(--shadow)}
+.cal-head{display:flex;align-items:center;justify-content:space-between;padding:8px 4px 6px}
+.cal-head button.nav{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--ink2)}
+.cal-head button.nav:active{background:var(--press)}
+.cal-head button.nav[disabled]{opacity:.25}
+.cal-title{display:flex;align-items:center;gap:8px}
+.cal-title b{font-size:16px;font-weight:800;letter-spacing:-.03em}
+.today-btn{font-size:11px;font-weight:700;color:var(--blue);background:var(--blue-soft);padding:3px 8px;border-radius:999px}
+.cal-dow{display:grid;grid-template-columns:repeat(7,1fr);padding:2px 0 4px}
+.cal-dow span{text-align:center;font-size:11px;font-weight:700;color:var(--ink3)}
+.cal-dow span:first-child{color:var(--red)}
+.cal-dow span:last-child{color:var(--blue)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.day{
+  position:relative;min-height:42px;border-radius:11px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:3px;padding:4px 0;
+}
+.day.blank{pointer-events:none}
+.day .dnum{font-size:13.5px;font-weight:600;letter-spacing:-.02em;line-height:1}
+.day.sun .dnum{color:var(--red)}
+.day.sat .dnum{color:var(--blue)}
+.day.today .dnum{font-weight:800}
+.day.today::before{content:"";position:absolute;top:3px;right:5px;width:4px;height:4px;border-radius:50%;background:var(--blue)}
+.day.sel{background:var(--blue)}
+.day.sel .dnum,.day.sel.sun .dnum,.day.sel.sat .dnum{color:#fff;font-weight:800}
+.day.sel::before{background:#fff}
+.day:active{background:var(--press)}
+.day.sel:active{background:var(--blue)}
+.dots{display:flex;gap:2.5px;height:5px;align-items:center}
+.dot{width:4px;height:4px;border-radius:50%}
+.dot.exam{background:var(--c-exam)}
+.dot.susi{background:var(--c-susi)}
+.dot.jeongsi{background:var(--c-jeongsi)}
+.dot.mine{background:var(--c-mine)}
+.day.sel .dot{background:rgba(255,255,255,.9)}
+.cal-legend{display:flex;flex-wrap:wrap;gap:10px;padding:10px 4px 2px;border-top:1px solid var(--line);margin-top:8px}
+.cal-legend span{display:flex;align-items:center;gap:4px;font-size:10.5px;font-weight:600;color:var(--ink3)}
+
+.daycard{margin-top:12px}
+.daycard .dh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.daycard .dh b{font-size:14.5px;font-weight:800;letter-spacing:-.02em}
+.daycard .dh span{font-size:12px;font-weight:600;color:var(--ink3)}
+.mini{
+  display:flex;align-items:center;gap:9px;background:var(--card);border-radius:13px;
+  padding:11px 12px;margin-bottom:7px;box-shadow:var(--shadow);width:100%;text-align:left;
+}
+.mini:active{background:var(--press)}
+.mini .dot{flex:0 0 7px;width:7px;height:7px}
+.mini-body{flex:1;min-width:0}
+.mini-body b{display:block;font-size:13.5px;font-weight:700;letter-spacing:-.02em;line-height:1.35;word-break:keep-all}
+.mini-body span{display:block;margin-top:2px;font-size:11.5px;font-weight:600;color:var(--ink3)}
+.mini .arw{color:var(--ink3);font-size:13px}
+
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;margin:26px 0 4px}
+.sec-head h2{font-size:16px;font-weight:800;letter-spacing:-.03em}
+.sec-head span{font-size:11.5px;font-weight:600;color:var(--ink3)}
+.sec-note{margin:6px 0 10px;font-size:12px;line-height:1.55;color:var(--ink3);letter-spacing:-.01em;word-break:keep-all}
+
+.goal{
+  display:flex;align-items:center;gap:11px;width:100%;text-align:left;
+  background:var(--card);border-radius:15px;padding:12px 13px;margin-bottom:7px;box-shadow:var(--shadow);
+}
+.goal:active{background:var(--press)}
+.slot{
+  flex:0 0 52px;font-size:11px;font-weight:800;letter-spacing:-.01em;color:var(--ink3);
+  background:var(--fill);border-radius:7px;padding:5px 0;text-align:center;
+}
+.goal.susi .slot{color:var(--c-susi);background:var(--susi-soft)}
+.goal.jeongsi .slot{color:var(--c-jeongsi);background:var(--jeongsi-soft)}
+.goal-body{flex:1;min-width:0}
+.goal-body b{font-size:14px;font-weight:700;letter-spacing:-.02em}
+.goal-body .t{margin-left:4px;font-size:12px;font-weight:600;color:var(--ink3)}
+.goal-body .m{display:block;margin-top:3px;font-size:11.5px;font-weight:600;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.goal-hint{flex:1;font-size:13px;font-weight:600;color:var(--ink3);letter-spacing:-.01em}
+.plus{font-size:17px;font-weight:400;color:var(--line2)}
+.ex-pill{font-size:9.5px;font-weight:800;color:var(--c-mine);background:var(--mine-soft);padding:2px 5px;border-radius:4px;flex:0 0 auto}
+.text-btn{font-size:12px;font-weight:700;color:var(--ink3);text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- guide ---------- */
+.rule{
+  display:flex;gap:12px;background:var(--card);border-radius:16px;padding:14px;
+  margin-bottom:8px;box-shadow:var(--shadow);
+}
+.rule-n{flex:0 0 26px;height:26px;border-radius:9px;background:var(--blue-soft);color:var(--blue);
+  font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.rule-b{flex:1;min-width:0}
+.rule-b b{display:block;font-size:14px;font-weight:800;letter-spacing:-.025em}
+.rule-b p{margin-top:4px;font-size:12.5px;line-height:1.55;color:var(--ink2);font-weight:500;letter-spacing:-.01em;word-break:keep-all}
+
+.phase{background:var(--card);border-radius:16px;padding:6px 14px 10px;margin-bottom:8px;box-shadow:var(--shadow)}
+.phase-h{display:flex;align-items:center;justify-content:space-between;padding:10px 0 6px}
+.phase-h b{font-size:13.5px;font-weight:800;letter-spacing:-.02em}
+.phase-h i{font-style:normal;font-size:11.5px;font-weight:700;color:var(--ink3)}
+.ckitem{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;padding:9px 0;border-top:1px solid var(--line)}
+.ckitem span.x{flex:1;font-size:13px;line-height:1.45;font-weight:600;color:var(--ink2);letter-spacing:-.01em;word-break:keep-all}
+.ckitem .chk{flex:0 0 22px;width:22px;height:22px;margin-top:0}
+.ckitem .chk svg{width:12px;height:12px}
+.ckitem.on span.x{color:var(--ink3);text-decoration:line-through;text-decoration-color:var(--line2)}
+.pbar{height:6px;border-radius:999px;background:var(--line);overflow:hidden;margin:4px 0 8px}
+.pbar i{display:block;height:100%;border-radius:999px;background:var(--blue);width:0;transition:width .25s}
+
+.sharecard{background:var(--card);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
+.sopts{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+.sopt{display:flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;border:1px solid var(--line2);
+  font-size:12px;font-weight:700;color:var(--ink2);background:var(--card)}
+.sopt.on{border-color:var(--blue);color:var(--blue-ink);background:var(--blue-soft)}
+.sopt .bx{width:14px;height:14px;border-radius:4px;border:1.5px solid var(--line2);display:flex;align-items:center;justify-content:center}
+.sopt.on .bx{background:var(--blue);border-color:var(--blue)}
+.sopt .bx svg{width:9px;height:9px;opacity:0}
+.sopt.on .bx svg{opacity:1}
+.preview{
+  background:var(--fill);border-radius:13px;padding:13px 14px;font-size:12.5px;line-height:1.65;
+  color:var(--ink2);font-weight:600;white-space:pre-wrap;word-break:break-all;
+  font-variant-numeric:tabular-nums;max-height:230px;overflow:auto;letter-spacing:-.01em;
+  -webkit-user-select:text;user-select:text;-webkit-touch-callout:default;
+}
+.btn-primary{
+  display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:12px;
+  padding:14px;border-radius:14px;background:var(--blue);color:#fff;font-size:15px;font-weight:800;letter-spacing:-.02em;
+}
+.btn-primary:active{background:var(--blue-ink)}
+.btn-primary svg{width:17px;height:17px}
+
+/* ---------- tabbar ---------- */
+.tabbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--tabbar);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);
+  padding-bottom:env(safe-area-inset-bottom);
+}
+.tabbar .inner{max-width:560px;margin:0 auto;display:flex}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0 7px;color:var(--ink3);font-size:11px;font-weight:700;letter-spacing:-.01em}
+.tab svg{width:23px;height:23px}
+.tab.on{color:var(--blue)}
+
+/* ---------- sheet ---------- */
+.ovl{position:fixed;inset:0;background:rgba(14,18,25,.45);opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}
+.ovl.on{opacity:1;pointer-events:auto}
+.sheet{
+  position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--card);visibility:hidden;
+  border-radius:22px 22px 0 0;padding:8px 20px calc(20px + env(safe-area-inset-bottom));
+  transform:translateY(102%);transition:transform .26s cubic-bezier(.32,.72,0,1);
+  max-height:88vh;overflow:auto;
+}
+.sheet.on{transform:translateY(0);visibility:visible}
+@media (min-width:600px){.sheet{left:50%;right:auto;width:520px;transform:translate(-50%,102%)}.sheet.on{transform:translate(-50%,0)}}
+.grab{width:38px;height:4px;border-radius:99px;background:var(--line2);margin:2px auto 10px}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.sheet-head h3{font-size:17px;font-weight:800;letter-spacing:-.03em}
+.sheet-head .x{font-size:13px;font-weight:700;color:var(--ink3)}
+.fld{display:block;margin-bottom:12px}
+.fld>span{display:block;font-size:12px;font-weight:700;color:var(--ink3);margin-bottom:6px;letter-spacing:-.01em}
+.fld>span em{font-weight:600;color:var(--ink3);opacity:.75;margin-left:3px}
+.fld input{
+  width:100%;padding:13px 14px;border-radius:13px;border:1px solid var(--line);
+  background:var(--fill);color:var(--ink);font-size:15px;font-weight:600;font-family:inherit;
+  letter-spacing:-.01em;outline:none;
+}
+.fld input::placeholder{color:var(--ink3);font-weight:500}
+.fld input:focus{border-color:var(--blue);background:var(--card)}
+.btn-danger{display:block;width:100%;margin-top:6px;padding:12px;border-radius:13px;color:var(--red);font-size:13.5px;font-weight:700;background:var(--fill)}
+.btn-danger.arm{background:var(--red);color:#fff}
+
+/* ---------- toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translate(-50%,12px);
+  background:rgba(25,31,40,.94);color:#fff;font-size:13px;font-weight:700;letter-spacing:-.01em;
+  padding:11px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:80;
+  max-width:84vw;text-align:center;
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ============ 1. 일정 & D-day ============ -->
+  <section class="screen on" id="scr-home">
+    <header class="head">
+      <h1>2028 입시 캘린더</h1>
+      <p class="sub">2027. 3 ~ 2028. 2 · 고3 한 해 전체 일정</p>
+    </header>
+
+    <div class="ticket">
+      <div class="tk-top">
+        <span class="tk-label">2028학년도 대학수학능력시험</span>
+        <span class="tk-pill">통합형 첫 시행</span>
+      </div>
+      <div class="tk-main">
+        <div class="tk-dday" id="tkDday">D-000</div>
+        <div class="tk-meta">
+          <b>2027. 11. 18 (목)</b>
+          <span>1교시 08:40 시작</span>
+        </div>
+      </div>
+      <div class="tk-perf"></div>
+      <div class="tk-next">
+        <span class="tk-next-label" id="tkNextLabel">다음 일정</span>
+        <span class="tk-next-title" id="tkNextTitle">—</span>
+        <span class="tk-next-d" id="tkNextD"></span>
+      </div>
+    </div>
+
+    <div class="chips" id="chips">
+      <button class="chip on" data-f="all">전체</button>
+      <button class="chip" data-f="exam">모의·수능</button>
+      <button class="chip" data-f="susi">수시</button>
+      <button class="chip" data-f="jeongsi">정시</button>
+      <button class="chip" data-f="mine">내 일정</button>
+    </div>
+
+    <button class="add-btn" id="addEventBtn">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      내 일정 추가
+    </button>
+
+    <div id="homeList"></div>
+
+    <div class="banner">
+      <b>배너 광고 영역 (예시)</b>
+      <span>앱인토스 정책에 맞춰 하단에 들어갈 자리예요</span>
+    </div>
+    <p class="fineprint">※ 모의고사(전국연합학력평가·모의평가) 일정은 시도교육청·평가원의 최종 시행공고에 따라 일부 조정될 수 있어요. 수시·정시 세부 일정은 대학별 모집요강을 확인해 주세요.</p>
+  </section>
+
+  <!-- ============ 2. 월별 달력 & 목표 대학 ============ -->
+  <section class="screen" id="scr-cal">
+    <header class="head">
+      <h1>월별 달력</h1>
+      <p class="sub">날짜를 누르면 그날 일정이 아래에 나와요</p>
+    </header>
+
+    <div class="calcard">
+      <div class="cal-head">
+        <button class="nav" id="calPrev" aria-label="이전 달">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+        </button>
+        <div class="cal-title">
+          <b id="calTitle">2027년 3월</b>
+          <button class="today-btn" id="calToday">오늘</button>
+        </div>
+        <button class="nav" id="calNext" aria-label="다음 달">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+      <div class="cal-dow"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="cal-legend">
+        <span><i class="dot exam"></i>모의·수능</span>
+        <span><i class="dot susi"></i>수시</span>
+        <span><i class="dot jeongsi"></i>정시</span>
+        <span><i class="dot mine"></i>내 일정</span>
+      </div>
+    </div>
+
+    <div id="dayDetail"></div>
+
+    <div class="sec-head">
+      <h2>목표 대학 메모</h2>
+      <span>수시 6장 · 정시 가/나/다군</span>
+    </div>
+    <p class="sec-note" id="goalNote">대학별 모집요강은 2027. 5. 31까지 나와요. 인서울 주요 대학·의치대의 논술·면접일과 수능 최저도 그때 확정되니, 6장 안에 목표 대학을 적고 시험일을 채워 두세요. 눌러서 바로 고칠 수 있어요.</p>
+    <div id="goals"></div>
+    <div style="text-align:right;margin-top:2px">
+      <button class="text-btn" id="clearSamples" style="display:none">예시 지우고 빈칸으로 시작</button>
+    </div>
+  </section>
+
+  <!-- ============ 3. 가이드 & 공유 ============ -->
+  <section class="screen" id="scr-guide">
+    <header class="head">
+      <h1>2028 입시 가이드</h1>
+      <p class="sub">바뀐 것부터 준비 순서까지</p>
+    </header>
+
+    <div class="rule">
+      <div class="rule-n">01</div>
+      <div class="rule-b">
+        <b>통합형 수능 첫 시행</b>
+        <p>국어·수학·탐구의 선택과목이 사라져요. 사회·과학탐구는 통합사회·통합과학으로 바뀌고, 2028학년도가 첫 적용입니다.</p>
+      </div>
+    </div>
+    <div class="rule">
+      <div class="rule-n">02</div>
+      <div class="rule-b">
+        <b>하반기 모평이 8월로</b>
+        <p>9월에 보던 모의평가가 8월 말로 앞당겨졌어요. 모평 성적을 받고 나서 수시 원서를 쓰게 됩니다.</p>
+      </div>
+    </div>
+    <div class="rule">
+      <div class="rule-n">03</div>
+      <div class="rule-b">
+        <b>수시 원서는 9월 20일부터</b>
+        <p>원서접수가 9월 중순 이후로 밀렸어요. 2027. 9. 20(월)~23(목), 대학별 3일 이상 · 최대 6회 지원.</p>
+      </div>
+    </div>
+    <div class="rule">
+      <div class="rule-n">04</div>
+      <div class="rule-b">
+        <b>수시 합격하면 정시 지원 불가</b>
+        <p>수시에 합격해 등록하면 정시 원서를 쓸 수 없어요. 6장을 고를 때부터 정시 3장과 함께 계산해야 합니다.</p>
+      </div>
+    </div>
+
+    <div class="sec-head">
+      <h2>시기별 준비 체크리스트</h2>
+      <span id="ckCount">0 / 0</span>
+    </div>
+    <div class="pbar"><i id="ckBar"></i></div>
+    <div id="checklist"></div>
+
+    <div class="sec-head">
+      <h2>일정 요약 공유하기</h2>
+      <span>복사해서 톡·스레드에</span>
+    </div>
+    <div class="sharecard">
+      <div class="sopts" id="sopts">
+        <button class="sopt on" data-o="dday">
+          <span class="bx"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>
+          수능 D-day
+        </button>
+        <button class="sopt on" data-o="key">
+          <span class="bx"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>
+          핵심 일정
+        </button>
+        <button class="sopt" data-o="goal">
+          <span class="bx"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>
+          목표 대학
+        </button>
+      </div>
+      <div class="preview" id="preview"></div>
+      <button class="btn-primary" id="copyBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 5.5A2.5 2.5 0 0012.5 3H6.5A3.5 3.5 0 003 6.5v6A2.5 2.5 0 005.5 15"/></svg>
+        요약 복사하기
+      </button>
+      <p style="margin:8px 2px 0;font-size:11.5px;line-height:1.5;color:var(--ink3);text-align:center">버튼이 안 되면 위 문구를 길게 눌러 복사할 수 있어요.</p>
+    </div>
+    <p class="fineprint">일정 출처: 교육부·한국교육과정평가원(수능 시행일·성적 통지), 한국대학교육협의회(수시·정시 기본사항). 2026. 12 기준이며 모의고사 시행일은 최종 공고로 확정됩니다.</p>
+  </section>
+
+</div>
+
+<nav class="tabbar">
+  <div class="inner">
+    <button class="tab on" data-t="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3.2v3.4M16 3.2v3.4M3.5 10h17"/><path d="M8 14h2.5M8 17.2h6"/></svg>
+      <span>일정</span>
+    </button>
+    <button class="tab" data-t="cal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="16" rx="3"/><path d="M3.5 9.5h17M8.2 4.5V2.6M15.8 4.5V2.6"/><circle cx="8.6" cy="13.6" r="1.15" fill="currentColor" stroke="none"/><circle cx="12" cy="13.6" r="1.15" fill="currentColor" stroke="none"/><circle cx="15.4" cy="13.6" r="1.15" fill="currentColor" stroke="none"/><circle cx="8.6" cy="17" r="1.15" fill="currentColor" stroke="none"/><circle cx="12" cy="17" r="1.15" fill="currentColor" stroke="none"/></svg>
+      <span>달력</span>
+    </button>
+    <button class="tab" data-t="guide">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 016.5 3H11v18H6.5A2.5 2.5 0 014 18.5z"/><path d="M20 5.5A2.5 2.5 0 0017.5 3H13v18h4.5A2.5 2.5 0 0020 18.5z"/></svg>
+      <span>가이드</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ---------- sheets ---------- -->
+<div class="ovl" id="ovl"></div>
+
+<div class="sheet" id="sheetEvent" aria-hidden="true">
+  <div class="grab"></div>
+  <div class="sheet-head">
+    <h3 id="evSheetTitle">내 일정 추가</h3>
+    <button class="x" data-close>닫기</button>
+  </div>
+  <label class="fld">
+    <span>할 일</span>
+    <input id="fTitle" type="text" inputmode="text" placeholder="예) 이화여대 논술고사" maxlength="40" autocomplete="off">
+  </label>
+  <label class="fld">
+    <span>날짜</span>
+    <input id="fDate" type="date" min="2026-12-01" max="2028-12-31">
+  </label>
+  <label class="fld">
+    <span>메모<em>선택</em></span>
+    <input id="fMemo" type="text" placeholder="예) 오후 3시 · 신촌 캠퍼스" maxlength="50" autocomplete="off">
+  </label>
+  <button class="btn-primary" id="evSave">저장</button>
+  <button class="btn-danger" id="evDelete" style="display:none">삭제</button>
+</div>
+
+<div class="sheet" id="sheetGoal" aria-hidden="true">
+  <div class="grab"></div>
+  <div class="sheet-head">
+    <h3 id="gSheetTitle">수시 1</h3>
+    <button class="x" data-close>닫기</button>
+  </div>
+  <label class="fld">
+    <span>목표 대학</span>
+    <input id="gUni" type="text" placeholder="예) 고려대" maxlength="24" autocomplete="off">
+  </label>
+  <label class="fld">
+    <span>전형명</span>
+    <input id="gType" type="text" placeholder="예) 학교추천 · 학종" maxlength="30" autocomplete="off">
+  </label>
+  <label class="fld">
+    <span>수능 최저<em>선택</em></span>
+    <input id="gMin" type="text" placeholder="예) 국·수·탐 2합 5" maxlength="30" autocomplete="off">
+  </label>
+  <label class="fld">
+    <span>시험일<em>선택 · 논술·면접</em></span>
+    <input id="gDate" type="date" min="2026-12-01" max="2028-12-31">
+  </label>
+  <button class="btn-primary" id="gSave">저장</button>
+  <button class="btn-danger" id="gDelete" style="display:none">삭제</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ================= 저장소 ================= */
+var LS = {
+  get:function(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
+  set:function(k,v){ try{ localStorage.setItem(k,v); }catch(e){} },
+  del:function(k){ try{ localStorage.removeItem(k); }catch(e){} },
+  keys:function(){ try{ return Object.keys(localStorage); }catch(e){ return []; } }
+};
+var SS = {
+  get:function(k){ try{ return sessionStorage.getItem(k); }catch(e){ return null; } },
+  set:function(k,v){ try{ sessionStorage.setItem(k,v); }catch(e){} }
+};
+
+/* ================= 날짜 도우미 ================= */
+var WD = ['일','월','화','수','목','금','토'];
+var MS = 86400000;
+
+function pad(n){ return (n<10?'0':'')+n; }
+function isoOf(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+function parseISO(s){
+  var p = String(s).split('-');
+  return new Date(parseInt(p[0],10), parseInt(p[1],10)-1, parseInt(p[2],10));
+}
+function todayISO(){ return isoOf(new Date()); }
+function dayDiff(a,b){ /* b - a, 일수 */ return Math.round((parseISO(b)-parseISO(a))/MS); }
+function mdOf(s){ var d=parseISO(s); return (d.getMonth()+1)+'.'+d.getDate(); }
+function fullOf(s){ var d=parseISO(s); return d.getFullYear()+'. '+(d.getMonth()+1)+'. '+d.getDate()+'('+WD[d.getDay()]+')'; }
+function ddayText(target, base){
+  var n = dayDiff(base||todayISO(), target);
+  if(n===0) return 'D-DAY';
+  return n>0 ? 'D-'+n : 'D+'+(-n);
+}
+function addDays(s,n){ var d=parseISO(s); d.setDate(d.getDate()+n); return isoOf(d); }
+
+/* ================= 일정 데이터 (공식 일정) ================= */
+var EVENTS = [
+  { id:'m3', cat:'exam', start:'2027-03-24', title:'3월 전국연합학력평가', src:'서울교육청',
+    tip:'고3 첫 학평. 수능과 같은 시간표(1교시 8:40)로 하루를 통째로 써 보세요.' },
+  { id:'m5', cat:'exam', start:'2027-05-11', title:'5월 전국연합학력평가', src:'경기교육청',
+    tip:'여름 전 마지막 전국 시험. 등급보다 틀린 단원을 표시해 두세요.' },
+  { id:'req', cat:'susi', start:'2027-05-31', title:'수시 모집요강 발표 마감', src:'한국대학교육협의회',
+    tip:'대학별 전형·수능 최저·논술일이 이때 확정돼요. 목표 대학 요강을 메모에 옮겨 두세요.' },
+  { id:'m6', cat:'exam', start:'2027-06-02', title:'6월 수능 모의평가', src:'한국교육과정평가원',
+    tip:'N수생까지 함께 보는 첫 전국 모평. 성적표로 지원선을 처음 가늠해요.' },
+  { id:'m7', cat:'exam', start:'2027-07-08', title:'7월 전국연합학력평가', src:'인천교육청',
+    tip:'여름방학 전 마지막 학평. 이 성적으로 방학 학습 계획을 정하세요.' },
+  { id:'m8', cat:'exam', start:'2027-08-25', title:'8월 수능 모의평가', src:'한국교육과정평가원',
+    tip:'2028학년도부터 9월에서 8월로 앞당겨졌어요. 이 성적 통지 뒤에 수시 원서를 씁니다.' },
+  { id:'susi-apply', cat:'susi', start:'2027-09-20', end:'2027-09-23', title:'수시 원서접수', src:'대교협 · 최대 6회',
+    tip:'대학별 3일 이상. 마감일보다 첫날에 넣으면 오류를 고칠 시간이 생겨요.' },
+  { id:'susi-period', cat:'susi', start:'2027-09-24', end:'2027-12-20', title:'수시 전형기간 (논술·면접·실기)', src:'대학별',
+    tip:'시험일은 대학마다 달라요. 목표 대학 일정을 내 일정에 옮겨 두세요.' },
+  { id:'m10', cat:'exam', start:'2027-10-19', title:'10월 전국연합학력평가', src:'서울교육청',
+    tip:'수능 전 마지막 학평. 수능 시간표 그대로 하루를 써 보는 리허설.' },
+  { id:'csat', cat:'exam', start:'2027-11-18', title:'2028학년도 대학수학능력시험', src:'교육부 · 평가원',
+    tip:'통합형 수능 첫 시행. 수험표·신분증·검은색 컴퓨터용 사인펜을 챙기세요.' },
+  { id:'score', cat:'exam', start:'2027-12-10', title:'수능 성적 통지', src:'한국교육과정평가원',
+    tip:'성적표 받은 날, 정시 3장(가·나·다군) 시나리오를 확정하세요.' },
+  { id:'susi-pass', cat:'susi', start:'2027-12-21', title:'수시 합격자 발표 마감', src:'대학별',
+    tip:'발표일은 대학마다 달라요. 수시에 등록하면 정시 원서를 쓸 수 없습니다.' },
+  { id:'susi-reg', cat:'susi', start:'2027-12-22', end:'2027-12-24', title:'수시 합격자 등록', src:'대학별',
+    tip:'등록 기간을 놓치면 합격이 취소돼요. 등록금·서류 마감 시간까지 확인.' },
+  { id:'susi-add', cat:'susi', start:'2027-12-26', end:'2027-12-30', title:'수시 미등록 충원 합격통보', src:'대학별 · 18시 마감',
+    tip:'예비번호 연락은 문자·전화로 와요. 이 기간엔 전화를 놓치지 마세요.' },
+  { id:'susi-add-reg', cat:'susi', start:'2027-12-31', title:'수시 미등록 충원 등록 마감', src:'대학별 · 18시',
+    tip:'18시까지 등록해야 최종 합격이에요.' },
+  { id:'j-apply', cat:'jeongsi', start:'2028-01-03', end:'2028-01-06', title:'정시 원서접수', src:'대교협 · 가/나/다군',
+    tip:'가·나·다군 3장. 마감 직전엔 접속이 몰리니 첫날이나 둘째 날에 넣으세요.' },
+  { id:'j-a', cat:'jeongsi', start:'2028-01-10', end:'2028-01-17', title:'정시 가군 전형기간', src:'대학별',
+    tip:'면접·실기가 있는 대학은 이 기간에 시험이 있어요.' },
+  { id:'j-b', cat:'jeongsi', start:'2028-01-18', end:'2028-01-25', title:'정시 나군 전형기간', src:'대학별',
+    tip:'가군 결과를 기다리며 나군을 준비하는 구간이에요.' },
+  { id:'j-c', cat:'jeongsi', start:'2028-01-31', end:'2028-02-07', title:'정시 다군 전형기간', src:'대학별',
+    tip:'마지막 군이에요. 추가모집 계획도 함께 봐 두세요.' },
+  { id:'j-pass', cat:'jeongsi', start:'2028-02-10', title:'정시 합격자 발표 마감', src:'대학별',
+    tip:'발표일은 대학마다 달라요. 등록 기간을 미리 달력에 표시해 두세요.' },
+  { id:'j-reg', cat:'jeongsi', start:'2028-02-11', end:'2028-02-14', title:'정시 합격자 등록', src:'대학별',
+    tip:'등록을 포기하면 그 자리가 충원으로 넘어가요.' },
+  { id:'j-add', cat:'jeongsi', start:'2028-02-15', end:'2028-02-20', title:'정시 미등록 충원 합격통보', src:'대학별 · 18시 마감',
+    tip:'연락은 18시에 끊겨요. 예비번호 순서를 미리 확인해 두세요.' },
+  { id:'j-add-reg', cat:'jeongsi', start:'2028-02-21', title:'정시 미등록 충원 등록 마감', src:'대학별 · 18시',
+    tip:'18시까지 등록해야 최종 합격이에요.' },
+  { id:'extra', cat:'jeongsi', start:'2028-02-22', end:'2028-02-29', title:'추가모집 접수·전형·합격통보·등록', src:'대학별',
+    tip:'2028년은 윤년이라 2월 29일까지. 최종 등록은 29일 20시 마감이에요.' }
+];
+EVENTS.forEach(function(e){ if(!e.end) e.end = e.start; });
+
+var CATNAME = { exam:'모의·수능', susi:'수시', jeongsi:'정시', mine:'내 일정' };
+
+/* ================= 목표 대학 슬롯 ================= */
+var SLOTS = [
+  {id:'s1', label:'수시 1', k:'susi'}, {id:'s2', label:'수시 2', k:'susi'}, {id:'s3', label:'수시 3', k:'susi'},
+  {id:'s4', label:'수시 4', k:'susi'}, {id:'s5', label:'수시 5', k:'susi'}, {id:'s6', label:'수시 6', k:'susi'},
+  {id:'j1', label:'정시 가군', k:'jeongsi'}, {id:'j2', label:'정시 나군', k:'jeongsi'}, {id:'j3', label:'정시 다군', k:'jeongsi'}
+];
+/* 예시(처음 한 번만 보이는 샘플) — 저장하면 그 값으로 바뀝니다 */
+var GOAL_SAMPLE = {
+  s1:{ uni:'서울대', type:'지역균형전형', min:'국·수·탐 2합 5', date:'' },
+  j1:{ uni:'고려대', type:'일반전형', min:'국·수·탐 2합 5', date:'' }
+};
+
+function goalKey(id){ return 'g3:goal:'+id; }
+function getGoal(id){
+  var raw = LS.get(goalKey(id));
+  if(raw !== null){
+    try{ var o = JSON.parse(raw); if(o && typeof o === 'object') return o; }catch(e){}
+  }
+  return GOAL_SAMPLE[id] || null;
+}
+function hasSample(id){
+  if(LS.get(goalKey(id)) !== null) return false;
+  return !!GOAL_SAMPLE[id];
+}
+function saveGoal(id, obj){ LS.set(goalKey(id), JSON.stringify(obj)); }
+function goalFilled(o){ return !!(o && (o.uni || o.type || o.min || o.date)); }
+
+/* ================= 체크리스트 ================= */
+var PHASES = [
+  { id:'winter', t:'겨울방학', s:'2026.12~2027.2', items:[
+    ['w1','목표 대학 6곳 적고 대학별 전형·수능 최저 확인'],
+    ['w2','3월 학평 대비 국·수·영 약점 단원 하나씩 정리'],
+    ['w3','생기부 세특·수상 기록 마무리 점검']
+  ]},
+  { id:'mar', t:'3월', s:'학평 · 라인 조정', items:[
+    ['m1','학평 성적표로 목표 대학 라인 다시 조정'],
+    ['m2','수시 6장·정시 3장 초안 짜기'],
+    ['m3','논술·면접 준비 시작 (인문 논술 희망 시)']
+  ]},
+  { id:'jun', t:'6월', s:'6월 모평', items:[
+    ['j1','6월 모평 성적으로 지원 전략 1차 확정'],
+    ['j2','여름방학 수능 대비 학습 계획 세우기']
+  ]},
+  { id:'aug', t:'8월', s:'8월 모평 · 원서 준비', items:[
+    ['a1','8월 모평 성적 통지 후 수시 원서 최종 결정'],
+    ['a2','대학별 모집요강의 수능 최저·전형 일정 확인'],
+    ['a3','진학어플라이·유웨이 회원가입과 결제 수단 점검']
+  ]},
+  { id:'sep', t:'수시 원서', s:'9.20~9.23', items:[
+    ['s1','9. 20 첫날 원서 접수 (마감일 피하기)'],
+    ['s2','전형료 결제·전형 일정 확인'],
+    ['s3','논술·면접·실기 시험일을 내 일정에 추가']
+  ]},
+  { id:'nov', t:'수능', s:'11.18', items:[
+    ['n1','수험표·신분증·검은 사인펜 준비'],
+    ['n2','수능 시간표대로 생활 리듬 맞추기'],
+    ['n3','가채점으로 정시 3장 시나리오 준비']
+  ]},
+  { id:'jan', t:'정시', s:'2028.1~2', items:[
+    ['p1','1. 3~1. 6 정시 원서접수 (가·나·다군)'],
+    ['p2','수시 미등록 충원 연락 대비 (문자·전화 확인)'],
+    ['p3','추가모집 일정까지 확인']
+  ]}
+];
+var CK_TOTAL = PHASES.reduce(function(a,p){ return a + p.items.length; }, 0);
+function ckKey(id){ return 'g3:ck:'+id; }
+function ckOn(id){ return LS.get(ckKey(id)) === '1'; }
+
+/* ================= 상태 ================= */
+var state = {
+  tab: SS.get('g3:tab') || 'home',
+  filter: SS.get('g3:f') || 'all',
+  calY: 0, calM: 0, sel: null,
+  editing: null, editingGoal: null, evDeleteArm: false, gDeleteArm: false,
+  share: { dday:true, key:true, goal:false }
+};
+var CAL_MIN = { y:2027, m:0 }, CAL_MAX = { y:2028, m:1 };
+
+function esc(s){
+  return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+/* ================= 내 일정 저장 ================= */
+function customEvents(){
+  var out = [];
+  var ks = LS.keys();
+  for(var i=0;i<ks.length;i++){
+    var k = ks[i];
+    if(k.indexOf('g3:ev:') !== 0) continue;
+    var raw = LS.get(k);
+    if(!raw) continue;
+    try{
+      var o = JSON.parse(raw);
+      if(!o || !o.date || !o.title) continue;
+      out.push({ id:o.id || k.slice(6), cat:'mine', start:o.date, end:o.date, title:o.title, src:'내 일정', tip:o.memo || '', mine:true });
+    }catch(e){}
+  }
+  return out;
+}
+function allEvents(){
+  var arr = EVENTS.concat(customEvents());
+  arr.sort(function(a,b){
+    if(a.start !== b.start) return a.start < b.start ? -1 : 1;
+    var pa = (a.cat === 'mine') ? 1 : 0, pb = (b.cat === 'mine') ? 1 : 0;
+    return pa - pb;
+  });
+  return arr;
+}
+function isDone(id){ return LS.get('g3:done:'+id) === '1'; }
+
+function nextEvent(){
+  var t = todayISO();
+  var arr = allEvents();
+  for(var i=0;i<arr.length;i++){
+    if(arr[i].end >= t) return arr[i];
+  }
+  return null;
+}
+function nextLabelFor(e){
+  var t = todayISO();
+  if(!e) return '';
+  if(e.start <= t && e.end >= t) return '진행 중';
+  if(e.start > t) return ddayText(e.start, t);
+  return '';
+}
+
+/* ================= 렌더: 홈 ================= */
+function dateBlock(e){
+  var d = parseISO(e.start);
+  var head = (d.getMonth()+1)+'.'+d.getDate();
+  var sub;
+  if(e.end && e.end !== e.start){
+    var d2 = parseISO(e.end);
+    sub = (d2.getMonth() === d.getMonth()) ? '~'+d2.getDate() : '~'+(d2.getMonth()+1)+'.'+d2.getDate();
+  }else{
+    sub = WD[d.getDay()];
+  }
+  return '<div class="ev-date"><b>'+head+'</b><span>'+sub+'</span></div>';
+}
+
+function evHTML(e, isNext){
+  var done = isDone(e.id);
+  var tag = '<span class="tag tag-'+e.cat+'">'+CATNAME[e.cat]+'</span>';
+  var src = e.src ? '<span class="tag tag-src">'+esc(e.src)+'</span>' : '';
+  return '<div class="ev'+(done?' done':'')+'" data-ev="'+esc(e.id)+'"'+(e.mine?' data-mine="1"':'')+'>'+
+    dateBlock(e)+
+    '<div class="ev-body">'+
+      (isNext ? '<span class="ev-next-pill">다음 일정</span>' : '')+
+      '<div class="ev-title">'+esc(e.title)+'</div>'+
+      '<div class="ev-tags">'+tag+src+'</div>'+
+      (e.tip ? '<p class="ev-tip">'+esc(e.tip)+'</p>' : '')+
+    '</div>'+
+    '<button class="chk'+(done?' on':'')+'" data-chk="'+esc(e.id)+'" aria-label="완료 표시">'+
+      '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>'+
+    '</button>'+
+  '</div>';
+}
+
+function renderHome(){
+  var list = document.getElementById('homeList');
+  var arr = allEvents();
+  var f = state.filter;
+  if(f === 'mine') arr = arr.filter(function(e){ return e.cat === 'mine'; });
+  else if(f !== 'all') arr = arr.filter(function(e){ return e.cat === f; });
+
+  if(!arr.length){
+    list.innerHTML = '<div class="empty-card"><b>아직 내 일정이 없어요</b>'+
+      '<p>논술·면접일, 학교 설명회, 생기부 마감처럼<br>챙길 날을 위의 <strong>내 일정 추가</strong>로 넣어 두세요.</p></div>';
+    return;
+  }
+
+  var nx = nextEvent();
+  var nxId = nx ? nx.id : null;
+  var out = '', curMonth = '';
+  for(var i=0;i<arr.length;i++){
+    var e = arr[i];
+    var d = parseISO(e.start);
+    var mk = d.getFullYear()+'-'+(d.getMonth()+1);
+    if(mk !== curMonth){
+      curMonth = mk;
+      var mcount = arr.filter(function(x){
+        var dd = parseISO(x.start);
+        return dd.getFullYear() === d.getFullYear() && dd.getMonth() === d.getMonth();
+      }).length;
+      out += '<div class="mon"><h2>'+d.getFullYear()+'년 '+(d.getMonth()+1)+'월</h2><span>'+mcount+'개</span></div>';
+    }
+    out += evHTML(e, e.id === nxId);
+  }
+  list.innerHTML = out;
+}
+
+function renderTicket(){
+  var t = todayISO();
+  document.getElementById('tkDday').textContent = ddayText('2027-11-18', t);
+  var e = nextEvent();
+  var el = document.getElementById('tkNextTitle');
+  var dl = document.getElementById('tkNextD');
+  var lb = document.getElementById('tkNextLabel');
+  if(e){
+    var suffix = (e.end !== e.start) ? ' · ~'+mdOf(e.end) : '';
+    el.textContent = e.title + suffix;
+    dl.textContent = nextLabelFor(e);
+    lb.textContent = (e.start <= t && e.end >= t) ? '진행 중' : '다음 일정';
+  }else{
+    el.textContent = '2028 입시 일정이 모두 끝났어요';
+    dl.textContent = '';
+  }
+}
+
+/* ================= 렌더: 달력 ================= */
+function eventsOnDate(dISO){
+  return allEvents().filter(function(e){ return e.start <= dISO && e.end >= dISO; });
+}
+function datesOfMonth(y,m){
+  var first = new Date(y,m,1);
+  var last = new Date(y,m+1,0);
+  return { start:first, days:last.getDate(), pad:first.getDay() };
+}
+function monthInRange(y,m){
+  var v = y*12+m;
+  return v >= CAL_MIN.y*12+CAL_MIN.m && v <= CAL_MAX.y*12+CAL_MAX.m;
+}
+
+function renderCal(){
+  var y = state.calY, m = state.calM;
+  document.getElementById('calTitle').textContent = y+'년 '+(m+1)+'월';
+  document.getElementById('calPrev').disabled = !monthInRange(y, m-1);
+  document.getElementById('calNext').disabled = !monthInRange(y, m+1);
+
+  var info = datesOfMonth(y,m);
+  var t = todayISO();
+  var sel = state.sel;
+  var html = '';
+  for(var i=0;i<info.pad;i++) html += '<div class="day blank"></div>';
+  for(var d=1; d<=info.days; d++){
+    var dISO = y+'-'+pad(m+1)+'-'+pad(d);
+    var dt = new Date(y,m,d);
+    var wd = dt.getDay();
+    var cls = 'day';
+    if(wd === 0) cls += ' sun';
+    if(wd === 6) cls += ' sat';
+    if(dISO === t) cls += ' today';
+    if(sel === dISO) cls += ' sel';
+    var evs = eventsOnDate(dISO);
+    var cats = [];
+    for(var k=0;k<evs.length;k++){ if(cats.indexOf(evs[k].cat) < 0) cats.push(evs[k].cat); }
+    cats = cats.slice(0,3);
+    var dots = '';
+    if(cats.length){
+      dots = '<span class="dots">';
+      for(var c=0;c<cats.length;c++) dots += '<i class="dot '+cats[c]+'"></i>';
+      dots += '</span>';
+    }
+    html += '<button class="'+cls+'" data-day="'+dISO+'"><span class="dnum">'+d+'</span>'+dots+'</button>';
+  }
+  document.getElementById('calGrid').innerHTML = html;
+  renderDayDetail();
+}
+
+function renderDayDetail(){
+  var box = document.getElementById('dayDetail');
+  var sel = state.sel;
+  if(!sel){
+    var nx = nextEvent();
+    if(nx){
+      state.sel = nx.start;
+      var d0 = parseISO(state.sel);
+      if(d0.getFullYear()*12+d0.getMonth() !== state.calY*12+state.calM){
+        state.calY = d0.getFullYear(); state.calM = d0.getMonth();
+      }
+      sel = state.sel;
+    }else{
+      box.innerHTML = '';
+      return;
+    }
+  }
+  var evs = eventsOnDate(sel);
+  var d = parseISO(sel);
+  var isToday = sel === todayISO();
+  var head = '<div class="dh"><b>'+(d.getMonth()+1)+'월 '+d.getDate()+'일 ('+WD[d.getDay()]+')'+(isToday?' · 오늘':'')+'</b><span>'+evs.length+'개</span></div>';
+  var body = '';
+  if(!evs.length){
+    body = '<div class="empty-card" style="padding:16px"><b>이 날은 일정이 없어요</b>'+
+      '<p>이 날에 내 일정을 넣어둘까요?</p>'+
+      '<button class="btn-primary" style="margin-top:10px;padding:12px" data-newday="'+sel+'">이 날 일정 추가</button></div>';
+  }else{
+    for(var i=0;i<evs.length;i++){
+      var e = evs[i];
+      var range = (e.end !== e.start) ? ' · '+mdOf(e.start)+'~'+mdOf(e.end) : ' · '+WD[parseISO(e.start).getDay()]+'요일';
+      body += '<button class="mini" data-mini="'+esc(e.id)+'"'+(e.mine?' data-mine="1"':'')+'>'+
+        '<i class="dot '+e.cat+'"></i>'+
+        '<span class="mini-body"><b>'+esc(e.title)+'</b><span>'+CATNAME[e.cat]+' · '+esc(e.src || '')+range+'</span></span>'+
+        (e.mine ? '<span class="arw">›</span>' : '')+
+      '</button>';
+    }
+  }
+  box.innerHTML = '<div class="daycard">'+head+body+'</div>';
+}
+
+/* ================= 렌더: 목표 대학 ================= */
+function renderGoals(){
+  var box = document.getElementById('goals');
+  var html = '';
+  var anySample = false;
+  for(var i=0;i<SLOTS.length;i++){
+    var s = SLOTS[i];
+    var g = getGoal(s.id);
+    var smp = hasSample(s.id);
+    if(smp) anySample = true;
+    if(goalFilled(g)){
+      var meta = [];
+      if(g.min) meta.push('최저 '+g.min);
+      if(g.date) meta.push(fullOf(g.date));
+      html += '<button class="goal '+s.k+'" data-goal="'+s.id+'">'+
+        '<span class="slot">'+s.label+'</span>'+
+        '<span class="goal-body"><b>'+esc(g.uni || '대학 미정')+'</b>'+
+          (g.type ? '<span class="t">'+esc(g.type)+'</span>' : '')+
+          '<span class="m">'+(meta.length ? esc(meta.join(' · ')) : '눌러서 전형·수능 최저 적기')+'</span></span>'+
+        (smp ? '<span class="ex-pill">예시</span>' : '')+
+      '</button>';
+    }else{
+      html += '<button class="goal '+s.k+'" data-goal="'+s.id+'">'+
+        '<span class="slot">'+s.label+'</span>'+
+        '<span class="goal-hint">목표 대학을 적어보세요</span>'+
+        '<span class="plus">+</span>'+
+      '</button>';
+    }
+  }
+  box.innerHTML = html;
+  document.getElementById('clearSamples').style.display = anySample ? 'inline-block' : 'none';
+}
+
+/* ================= 렌더: 체크리스트 ================= */
+function renderChecklist(){
+  var box = document.getElementById('checklist');
+  var done = 0, html = '';
+  for(var p=0;p<PHASES.length;p++){
+    var ph = PHASES[p];
+    var pdone = 0;
+    var rows = '';
+    for(var i=0;i<ph.items.length;i++){
+      var it = ph.items[i];
+      var on = ckOn(it[0]);
+      if(on){ done++; pdone++; }
+      rows += '<button class="ckitem'+(on?' on':'')+'" data-ck="'+it[0]+'">'+
+        '<span class="chk'+(on?' on':'')+'">'+
+          '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>'+
+        '</span>'+
+        '<span class="x">'+esc(it[1])+'</span>'+
+      '</button>';
+    }
+    html += '<div class="phase"><div class="phase-h"><b>'+ph.t+'</b><i>'+ph.s+' · '+pdone+'/'+ph.items.length+'</i></div>'+rows+'</div>';
+  }
+  box.innerHTML = html;
+  document.getElementById('ckCount').textContent = done+' / '+CK_TOTAL;
+  document.getElementById('ckBar').style.width = Math.round(done / CK_TOTAL * 100)+'%';
+}
+
+/* ================= 렌더: 공유 ================= */
+var KEY_LINES = [
+  '2027.09.20~23  수시 원서접수',
+  '2027.12.10(금) 수능 성적 통지',
+  '2027.12.21(화)까지 수시 합격자 발표',
+  '2028.01.03~06  정시 원서접수',
+  '2028.02.10(목)까지 정시 합격자 발표',
+  '2028.02.22~29  추가모집'
+];
+
+function shareText(){
+  var out = [];
+  if(state.share.dday){
+    out.push('2028 수능 '+ddayText('2027-11-18')+' · 2027. 11. 18(목)');
+  }
+  if(state.share.key){
+    out.push('');
+    for(var i=0;i<KEY_LINES.length;i++) out.push('· '+KEY_LINES[i]);
+  }
+  if(state.share.goal){
+    var rows = [];
+    for(var s=0;s<SLOTS.length;s++){
+      var g = getGoal(SLOTS[s].id);
+      if(goalFilled(g)){
+        var line = '· '+SLOTS[s].label+' '+esc(g.uni || '미정');
+        if(g.type) line += ' '+esc(g.type);
+        if(g.date) line += ' ('+mdOf(g.date)+')';
+        rows.push(line);
+      }
+    }
+    if(rows.length){
+      out.push('');
+      out.push('[목표 대학]');
+      out = out.concat(rows);
+    }
+  }
+  out.push('');
+  out.push('— 2028 입시 캘린더');
+  return out.join('\n').replace(/\n{3,}/g,'\n\n');
+}
+function renderShare(){
+  document.getElementById('preview').textContent = shareText();
+  var btns = document.querySelectorAll('#sopts .sopt');
+  for(var i=0;i<btns.length;i++){
+    var o = btns[i].getAttribute('data-o');
+    btns[i].classList.toggle('on', !!state.share[o]);
+  }
+}
+
+/* ================= 탭 ================= */
+function showTab(name){
+  state.tab = name;
+  SS.set('g3:tab', name);
+  var screens = { home:'scr-home', cal:'scr-cal', guide:'scr-guide' };
+  var keys = ['home','cal','guide'];
+  for(var i=0;i<keys.length;i++){
+    document.getElementById(screens[keys[i]]).classList.toggle('on', keys[i] === name);
+  }
+  var tabs = document.querySelectorAll('.tab');
+  for(var j=0;j<tabs.length;j++) tabs[j].classList.toggle('on', tabs[j].getAttribute('data-t') === name);
+  window.scrollTo(0,0);
+  if(name === 'cal') renderCal();
+  if(name === 'guide'){ renderChecklist(); renderShare(); }
+}
+
+/* ================= 토스트 ================= */
+var toastT = null;
+function toast(msg){
+  var el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('on');
+  if(toastT) clearTimeout(toastT);
+  toastT = setTimeout(function(){ el.classList.remove('on'); }, 2000);
+}
+
+/* ================= 시트 ================= */
+function openSheet(id){
+  document.getElementById('ovl').classList.add('on');
+  document.getElementById(id).classList.add('on');
+  document.getElementById(id).setAttribute('aria-hidden','false');
+  document.body.classList.add('lock');
+}
+function closeSheets(){
+  document.getElementById('ovl').classList.remove('on');
+  ['sheetEvent','sheetGoal'].forEach(function(id){
+    document.getElementById(id).classList.remove('on');
+    document.getElementById(id).setAttribute('aria-hidden','true');
+  });
+  document.body.classList.remove('lock');
+  state.editing = null; state.editingGoal = null;
+  state.evDeleteArm = false; state.gDeleteArm = false;
+  resetDeleteBtn('evDelete','삭제');
+  resetDeleteBtn('gDelete','삭제');
+}
+function resetDeleteBtn(id, label){
+  var b = document.getElementById(id);
+  b.classList.remove('arm');
+  b.textContent = label;
+}
+
+function openEventSheet(ev, presetDate){
+  state.editing = ev ? ev.id : null;
+  state.evDeleteArm = false;
+  document.getElementById('evSheetTitle').textContent = ev ? '내 일정 수정' : '내 일정 추가';
+  document.getElementById('fTitle').value = ev ? ev.title : '';
+  document.getElementById('fDate').value = ev ? ev.start : (presetDate || todayISO());
+  document.getElementById('fMemo').value = ev ? (ev.tip || '') : '';
+  var del = document.getElementById('evDelete');
+  del.style.display = ev ? 'block' : 'none';
+  resetDeleteBtn('evDelete','삭제');
+  openSheet('sheetEvent');
+  setTimeout(function(){ if(!ev) document.getElementById('fTitle').focus(); }, 280);
+}
+
+function openGoalSheet(slotId){
+  var s = null;
+  for(var i=0;i<SLOTS.length;i++) if(SLOTS[i].id === slotId) s = SLOTS[i];
+  if(!s) return;
+  state.editingGoal = slotId;
+  state.gDeleteArm = false;
+  var g = getGoal(slotId) || {};
+  document.getElementById('gSheetTitle').textContent = s.label + ' 메모';
+  document.getElementById('gUni').value = g.uni || '';
+  document.getElementById('gType').value = g.type || '';
+  document.getElementById('gMin').value = g.min || '';
+  document.getElementById('gDate').value = g.date || '';
+  document.getElementById('gDelete').style.display = goalFilled(g) ? 'block' : 'none';
+  resetDeleteBtn('gDelete','삭제');
+  openSheet('sheetGoal');
+  setTimeout(function(){ document.getElementById('gUni').focus(); }, 280);
+}
+
+/* ================= 저장 동작 ================= */
+function saveEvent(){
+  var title = document.getElementById('fTitle').value.trim();
+  var date = document.getElementById('fDate').value;
+  var memo = document.getElementById('fMemo').value.trim();
+  if(!title){ toast('할 일을 적어 주세요'); document.getElementById('fTitle').focus(); return; }
+  if(!date){ toast('날짜를 골라 주세요'); return; }
+  var id = state.editing;
+  if(!id){ id = 'u' + Date.now().toString(36) + Math.floor(Math.random()*900+100).toString(36); }
+  LS.set('g3:ev:'+id, JSON.stringify({ id:id, title:title, date:date, memo:memo }));
+  closeSheets();
+  renderHome(); renderCal();
+  toast(state.editing ? '고쳤어요' : '내 일정에 넣었어요');
+}
+
+function deleteEvent(){
+  var id = state.editing;
+  if(!id) return;
+  var btn = document.getElementById('evDelete');
+  if(!state.evDeleteArm){
+    state.evDeleteArm = true;
+    btn.classList.add('arm');
+    btn.textContent = '한 번 더 누르면 삭제돼요';
+    return;
+  }
+  LS.del('g3:ev:'+id);
+  LS.del('g3:done:'+id);
+  closeSheets();
+  renderHome(); renderCal();
+  toast('삭제했어요');
+}
+
+function saveGoalSheet(){
+  var id = state.editingGoal;
+  if(!id) return;
+  var o = {
+    uni: document.getElementById('gUni').value.trim(),
+    type: document.getElementById('gType').value.trim(),
+    min: document.getElementById('gMin').value.trim(),
+    date: document.getElementById('gDate').value
+  };
+  saveGoal(id, o);
+  closeSheets();
+  renderGoals(); renderShare();
+  toast('저장했어요');
+}
+
+function deleteGoal(){
+  var id = state.editingGoal;
+  if(!id) return;
+  var btn = document.getElementById('gDelete');
+  if(!state.gDeleteArm){
+    state.gDeleteArm = true;
+    btn.classList.add('arm');
+    btn.textContent = '한 번 더 누르면 지워져요';
+    return;
+  }
+  saveGoal(id, { uni:'', type:'', min:'', date:'' });
+  closeSheets();
+  renderGoals(); renderShare();
+  toast('지웠어요');
+}
+
+/* ================= 복사 ================= */
+function selectPreview(){
+  try{
+    var el = document.getElementById('preview');
+    if(!el) return;
+    var r = document.createRange();
+    r.selectNodeContents(el);
+    var s = window.getSelection();
+    s.removeAllRanges();
+    s.addRange(r);
+    if(el.scrollIntoView) el.scrollIntoView(true);
+  }catch(e){}
+}
+function copyText(text){
+  var ok = false;
+  try{
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly','');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '0';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try{ ok = !!(document.execCommand && document.execCommand('copy')); }catch(e){ ok = false; }
+    document.body.removeChild(ta);
+  }catch(e){ ok = false; }
+  if(ok){
+    toast('복사했어요');
+  }else{
+    selectPreview();
+    toast('문구를 길게 눌러 복사해 주세요');
+  }
+}
+
+/* ================= 이벤트 연결 ================= */
+document.getElementById('chips').addEventListener('click', function(ev){
+  var b = ev.target.closest('.chip');
+  if(!b) return;
+  state.filter = b.getAttribute('data-f');
+  SS.set('g3:f', state.filter);
+  var chips = this.querySelectorAll('.chip');
+  for(var i=0;i<chips.length;i++) chips[i].classList.toggle('on', chips[i] === b);
+  renderHome();
+});
+
+document.getElementById('homeList').addEventListener('click', function(ev){
+  var ck = ev.target.closest('[data-chk]');
+  if(ck){
+    var id = ck.getAttribute('data-chk');
+    if(isDone(id)) LS.del('g3:done:'+id); else LS.set('g3:done:'+id, '1');
+    ck.classList.toggle('on');
+    var card = ck.closest('.ev');
+    if(card) card.classList.toggle('done');
+    return;
+  }
+  var card2 = ev.target.closest('[data-ev]');
+  if(card2 && card2.getAttribute('data-mine')){
+    var mid = card2.getAttribute('data-ev');
+    var found = null;
+    var arr = customEvents();
+    for(var i=0;i<arr.length;i++) if(arr[i].id === mid) found = arr[i];
+    if(found) openEventSheet(found);
+  }
+});
+
+document.getElementById('addEventBtn').addEventListener('click', function(){ openEventSheet(null); });
+
+document.getElementById('calPrev').addEventListener('click', function(){
+  var v = state.calY*12 + state.calM - 1;
+  if(v < CAL_MIN.y*12 + CAL_MIN.m) return;
+  state.calY = Math.floor(v/12); state.calM = v%12;
+  renderCal();
+});
+document.getElementById('calNext').addEventListener('click', function(){
+  var v = state.calY*12 + state.calM + 1;
+  if(v > CAL_MAX.y*12 + CAL_MAX.m) return;
+  state.calY = Math.floor(v/12); state.calM = v%12;
+  renderCal();
+});
+document.getElementById('calToday').addEventListener('click', function(){
+  var t = todayISO();
+  var d = parseISO(t);
+  var v = d.getFullYear()*12 + d.getMonth();
+  if(v < CAL_MIN.y*12 + CAL_MIN.m){ state.calY = CAL_MIN.y; state.calM = CAL_MIN.m; }
+  else if(v > CAL_MAX.y*12 + CAL_MAX.m){ state.calY = CAL_MAX.y; state.calM = CAL_MAX.m; }
+  else { state.calY = d.getFullYear(); state.calM = d.getMonth(); }
+  state.sel = t;
+  renderCal();
+});
+
+document.getElementById('calGrid').addEventListener('click', function(ev){
+  var b = ev.target.closest('[data-day]');
+  if(!b) return;
+  state.sel = b.getAttribute('data-day');
+  renderCal();
+});
+
+document.getElementById('dayDetail').addEventListener('click', function(ev){
+  var nb = ev.target.closest('[data-newday]');
+  if(nb){ openEventSheet(null, nb.getAttribute('data-newday')); return; }
+  var mb = ev.target.closest('[data-mini]');
+  if(mb && mb.getAttribute('data-mine')){
+    var id = mb.getAttribute('data-mini');
+    var arr = customEvents();
+    for(var i=0;i<arr.length;i++) if(arr[i].id === id) openEventSheet(arr[i]);
+  }
+});
+
+document.getElementById('goals').addEventListener('click', function(ev){
+  var b = ev.target.closest('[data-goal]');
+  if(b) openGoalSheet(b.getAttribute('data-goal'));
+});
+
+document.getElementById('clearSamples').addEventListener('click', function(){
+  var ids = Object.keys(GOAL_SAMPLE);
+  for(var i=0;i<ids.length;i++) saveGoal(ids[i], { uni:'', type:'', min:'', date:'' });
+  renderGoals(); renderShare();
+  toast('예시를 지웠어요');
+});
+
+document.getElementById('checklist').addEventListener('click', function(ev){
+  var b = ev.target.closest('[data-ck]');
+  if(!b) return;
+  var id = b.getAttribute('data-ck');
+  if(ckOn(id)) LS.del(ckKey(id)); else LS.set(ckKey(id), '1');
+  renderChecklist();
+});
+
+document.getElementById('sopts').addEventListener('click', function(ev){
+  var b = ev.target.closest('[data-o]');
+  if(!b) return;
+  var o = b.getAttribute('data-o');
+  state.share[o] = !state.share[o];
+  renderShare();
+});
+
+document.getElementById('copyBtn').addEventListener('click', function(){ copyText(shareText()); });
+
+document.querySelector('.tabbar').addEventListener('click', function(ev){
+  var b = ev.target.closest('[data-t]');
+  if(b) showTab(b.getAttribute('data-t'));
+});
+
+document.getElementById('ovl').addEventListener('click', closeSheets);
+var closers = document.querySelectorAll('[data-close]');
+for(var i=0;i<closers.length;i++) closers[i].addEventListener('click', closeSheets);
+
+document.getElementById('evSave').addEventListener('click', saveEvent);
+document.getElementById('evDelete').addEventListener('click', deleteEvent);
+document.getElementById('gSave').addEventListener('click', saveGoalSheet);
+document.getElementById('gDelete').addEventListener('click', deleteGoal);
+
+document.addEventListener('keydown', function(ev){
+  if(ev.key === 'Escape') closeSheets();
+});
+
+/* ================= 시작 ================= */
+function init(){
+  var t = parseISO(todayISO());
+  var v = t.getFullYear()*12 + t.getMonth();
+  if(v < CAL_MIN.y*12 + CAL_MIN.m){ state.calY = 2027; state.calM = 2; }
+  else if(v > CAL_MAX.y*12 + CAL_MAX.m){ state.calY = CAL_MAX.y; state.calM = CAL_MAX.m; }
+  else { state.calY = t.getFullYear(); state.calM = t.getMonth(); }
+
+  var nx = nextEvent();
+  state.sel = nx ? nx.start : null;
+  if(state.sel){
+    var d = parseISO(state.sel);
+    var dv = d.getFullYear()*12 + d.getMonth();
+    if(dv >= CAL_MIN.y*12 + CAL_MIN.m && dv <= CAL_MAX.y*12 + CAL_MAX.m){
+      state.calY = d.getFullYear(); state.calM = d.getMonth();
+    }
+  }
+
+  var chips = document.querySelectorAll('.chip');
+  for(var i=0;i<chips.length;i++) chips[i].classList.toggle('on', chips[i].getAttribute('data-f') === state.filter);
+
+  renderTicket();
+  renderHome();
+  renderCal();
+  renderGoals();
+  renderChecklist();
+  renderShare();
+  showTab(state.tab);
+}
+init();
+
+})();
+</script>
+</body>
+</html>

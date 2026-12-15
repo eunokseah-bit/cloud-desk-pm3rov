@@ -1,0 +1,14 @@
+{
+  "name": "g3-calendar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "2028 입시 캘린더 - 앱인토스 미니앱 (단일 HTML 웹뷰)",
+  "scripts": {
+    "prebuild": "mkdir -p dist && cp index.html dist/index.html",
+    "build": "ait build",
+    "deploy": "ait deploy"
+  },
+  "devDependencies": {
+    "@apps-in-toss/web-framework": "^3.13.0"
+  }
+}
