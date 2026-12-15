@@ -1,0 +1,14 @@
+{
+  "name": "academy-ledger",
+  "version": "1.0.0",
+  "private": true,
+  "description": "학원비 통장 - 앱인토스 미니앱 (단일 HTML 웹뷰)",
+  "scripts": {
+    "prebuild": "node -e \"const fs=require('fs');fs.rmSync('dist',{recursive:true,force:true});fs.mkdirSync('dist',{recursive:true});fs.copyFileSync('index.html','dist/index.html')\"",
+    "build": "ait build",
+    "deploy": "ait deploy"
+  },
+  "devDependencies": {
+    "@apps-in-toss/web-framework": "^3.13.0"
+  }
+}
