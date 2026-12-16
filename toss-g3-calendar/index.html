@@ -152,13 +152,9 @@ em{font-style:normal}
 .empty-card p{margin-top:5px;font-size:12.5px;color:var(--ink3);line-height:1.55;word-break:keep-all}
 .empty-card strong{font-weight:700;color:var(--ink2)}
 
-/* ---------- ad banner ---------- */
-.banner{
-  margin:22px 0 0;border-radius:14px;border:1px solid var(--line);background:var(--fill);
-  padding:16px;text-align:center;
-}
-.banner b{display:block;font-size:12.5px;font-weight:700;color:var(--ink3);letter-spacing:-.01em}
-.banner span{display:block;margin-top:3px;font-size:11px;color:var(--ink3);opacity:.8}
+/* ---------- ad slot ---------- */
+.adslot{display:none;width:100%;margin:22px 0 0}
+.adslot.on{display:block}
 .fineprint{margin:14px 2px 0;font-size:11.5px;line-height:1.55;color:var(--ink3);letter-spacing:-.01em}
 
 /* ---------- calendar ---------- */
@@ -380,10 +376,7 @@ em{font-style:normal}
 
     <div id="homeList"></div>
 
-    <div class="banner">
-      <b>배너 광고 영역 (예시)</b>
-      <span>앱인토스 정책에 맞춰 하단에 들어갈 자리예요</span>
-    </div>
+    <div class="adslot" id="ad-home"></div>
     <p class="fineprint">※ 모의고사(전국연합학력평가·모의평가) 일정은 시도교육청·평가원의 최종 시행공고에 따라 일부 조정될 수 있어요. 수시·정시 세부 일정은 대학별 모집요강을 확인해 주세요.</p>
   </section>
 
@@ -1410,6 +1403,39 @@ function init(){
 }
 init();
 
+})();
+</script>
+<script>
+/* ---------------- 인앱 배너 광고 (앱인토스 WebView) ---------------- */
+(function(){
+  var AD_GROUP_ID = '';   // 콘솔에서 발급받은 광고 그룹 ID
+  var box = document.getElementById('ad-home');
+  var host = window.__appsInToss && window.__appsInToss.ads;
+  if(!AD_GROUP_ID || !box || !host || !host.initialize) return;
+  var ok = false;
+  try { ok = !!(host.initialize.isSupported && host.initialize.isSupported()); } catch(e){ ok = false; }
+  if(!ok) return;
+  function show(){ box.classList.add('on'); }
+  function hide(){ box.classList.remove('on'); }
+  host.initialize({
+    sdkVersion: '3.13.0',
+    callbacks: {
+      onInitialized: function(){
+        try {
+          var slot = host.attachBanner(AD_GROUP_ID, box, {
+            theme: 'auto', tone: 'blackAndWhite', variant: 'expanded',
+            callbacks: {
+              onAdRendered: show,
+              onNoFill: hide,
+              onAdFailedToRender: hide
+            }
+          });
+          window.addEventListener('pagehide', function(){ try { slot && slot.destroy && slot.destroy(); } catch(e){} });
+        } catch(e){ hide(); }
+      },
+      onInitializationFailed: function(){ hide(); }
+    }
+  });
 })();
 </script>
 </body>

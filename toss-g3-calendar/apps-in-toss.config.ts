@@ -1,7 +1,7 @@
 import { defineConfig } from '@apps-in-toss/web-framework/config';
 
 export default defineConfig({
-  appName: 'g3-calendar',
+  appName: '2028admission-calendar',
   permissions: [],
   webBundleDir: 'dist',
 });
