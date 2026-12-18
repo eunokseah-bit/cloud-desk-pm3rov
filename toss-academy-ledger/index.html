@@ -362,26 +362,38 @@ em{font-style:normal}
 .quick button.clear{background:var(--fill);color:var(--ink3)}
 .form-err{margin:12px 0 0;font-size:12.5px;font-weight:700;color:var(--red);min-height:0;letter-spacing:-.01em}
 
-/* quick fill */
-.qfill{margin:10px 0 2px;border:1.5px solid var(--line);border-radius:18px;overflow:hidden}
-.qfill-head{display:flex;align-items:center;gap:10px;width:100%;padding:13px 14px;border:0;background:none;text-align:left;cursor:pointer;font:inherit}
-.qfill-head .qi{flex:0 0 auto;font-size:17px;line-height:1}
+/* quick fill (안내문·문자 붙여넣기) — 추가·수정 화면 모두 항상 펼쳐진 채로 시작 */
+.qfill{margin:4px 0 4px;border:1.5px solid var(--line);border-radius:18px;overflow:hidden}
+.qfill-head{display:flex;align-items:flex-start;gap:10px;width:100%;padding:13px 14px 10px;text-align:left;cursor:text}
+.qfill-head .qi{flex:0 0 auto;font-size:17px;line-height:1.25}
 .qfill-head .qt{flex:1;min-width:0}
-.qfill-head b{display:block;font-size:14px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
-.qfill-head small{display:block;margin-top:2px;font-size:11.5px;font-weight:600;color:var(--ink3);letter-spacing:-.01em}
-.qfill-head .qv{flex:0 0 auto;color:var(--ink3);font-size:13px;font-weight:800;transition:transform .2s}
-.qfill.open .qfill-head .qv{transform:rotate(180deg)}
-.qfill-body{display:none;padding:0 14px 14px}
-.qfill.open .qfill-body{display:block}
-.qfill textarea{display:block;width:100%;min-height:84px;border:1.5px solid transparent;border-radius:14px;background:var(--fill);padding:12px 14px;font:inherit;font-size:13.5px;font-weight:600;color:var(--ink);line-height:1.55;letter-spacing:-.01em;resize:none}
+.qfill-head b{display:block;font-size:14.5px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.qfill-head small{display:block;margin-top:3px;font-size:11.5px;font-weight:600;color:var(--ink3);letter-spacing:-.01em;line-height:1.45;word-break:keep-all}
+.qfill-body{padding:0 14px 14px}
+.qfill textarea{display:block;width:100%;min-height:76px;border:1.5px solid transparent;border-radius:14px;background:var(--fill);padding:12px 14px;font:inherit;font-size:13.5px;font-weight:600;color:var(--ink);line-height:1.55;letter-spacing:-.01em;resize:none}
 .qfill textarea:focus{outline:none;border-color:var(--blue);background:var(--card)}
 .qfill textarea::placeholder{color:var(--ink3);font-weight:600}
 .qfill-acts{display:flex;gap:6px;margin-top:8px}
 .qfill-acts button{height:44px;border:0;border-radius:12px;font-size:13.5px;font-weight:800;cursor:pointer;letter-spacing:-.02em}
 .qfill-acts .qf-paste{flex:0 0 auto;padding:0 13px;background:var(--fill);color:var(--ink2)}
-.qfill-acts .qf-run{flex:1;background:var(--blue-soft);color:var(--blue)}
+.qfill-acts .qf-run{flex:1;background:var(--blue);color:#fff}
+.qfill-acts .qf-run:active{filter:brightness(.95)}
 .qfill-tip{margin:9px 1px 0;font-size:11.5px;font-weight:600;color:var(--ink3);line-height:1.5;letter-spacing:-.01em}
 .qf-sample{border:0;background:none;color:var(--blue);font-size:11.5px;font-weight:800;cursor:pointer;padding:0 2px;text-decoration:underline;text-underline-offset:2px}
+.qf-msg{display:none;margin:8px 1px 0;font-size:12px;font-weight:700;color:var(--red);line-height:1.45;letter-spacing:-.01em;word-break:keep-all}
+.qf-msg.on{display:block}
+.qfill-result{margin-top:10px;padding:12px 14px;border-radius:14px;background:var(--blue-soft)}
+.qfill-result[hidden]{display:none}
+.qfill-result .qfr-h{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:var(--blue);letter-spacing:-.02em}
+.qfill-result .qfr-row{display:flex;align-items:baseline;gap:10px;margin-top:7px;font-size:13px;line-height:1.4}
+.qfill-result .qfr-k{flex:0 0 58px;color:var(--ink2);font-weight:700;letter-spacing:-.01em}
+.qfill-result .qfr-v{flex:1;min-width:0;font-weight:800;color:var(--ink);word-break:break-word;letter-spacing:-.01em}
+.qfill-result .qfr-v .old{color:var(--ink2);font-weight:600;text-decoration:line-through}
+.qfill-result .qfr-v .chg{display:inline-block;margin-left:4px;padding:1px 5px;border-radius:5px;background:var(--blue);color:#fff;font-size:10px;font-weight:800;vertical-align:1px}
+.qfill-result .qfr-note{margin:9px 0 0;font-size:11.5px;font-weight:600;color:var(--ink2);line-height:1.5;letter-spacing:-.01em;word-break:keep-all}
+.field.filled input,.field.filled select{border-color:var(--blue);background:var(--blue-soft)}
+.field .auto-tag{display:none;margin-left:6px;padding:2px 6px;border-radius:6px;background:var(--blue);color:#fff;font-size:10.5px;font-weight:800;font-style:normal;letter-spacing:-.01em;vertical-align:1px}
+.field.filled .auto-tag{display:inline-block}
 
 /* one-time switch */
 .switch-row{
@@ -549,33 +561,34 @@ em{font-style:normal}
   </div>
   <div class="sheet-body">
     <div class="qfill" id="qfill">
-      <button type="button" class="qfill-head" id="qfill-toggle" aria-expanded="false">
+      <label class="qfill-head" id="qfill-head" for="qfill-text">
         <span class="qi">✨</span>
-        <span class="qt"><b>안내문·문자로 빠르게 채우기</b><small>붙여넣으면 이름·과목·금액을 채워요</small></span>
-        <span class="qv">▾</span>
-      </button>
+        <span class="qt"><b>안내문·문자 붙여넣기로 빠르게 채우기</b><small id="qfill-sub">학원에서 온 문자를 붙여넣으면 이름·과목·금액·납부일을 채워요. 틀린 값만 고쳐 저장하세요.</small></span>
+      </label>
       <div class="qfill-body">
-        <textarea id="qfill-text" placeholder="학원에서 온 문자나 안내문을 붙여넣어 보세요. 예) [수학 학원] 12월 수강료 420,000원, 5일까지 납부"></textarea>
+        <textarea id="qfill-text" aria-label="학원 안내문이나 문자 붙여넣기" placeholder="학원에서 온 문자나 안내문을 붙여넣어 보세요. 예) [수학 학원] 12월 수강료 420,000원, 5일까지 납부"></textarea>
         <div class="qfill-acts">
           <button type="button" class="qf-paste" id="qfill-paste">클립보드 붙여넣기</button>
           <button type="button" class="qf-run" id="qfill-run">자동으로 채우기</button>
         </div>
-        <p class="qfill-tip">사진으로 받은 안내문은 갤러리에서 사진을 길게 눌러 글자를 복사(텍스트 추출)한 뒤 붙여넣으면 돼요. <button type="button" class="qf-sample" id="qfill-sample">예시 넣어 보기</button></p>
+        <p class="qf-msg" id="qfill-msg" role="alert"></p>
+        <div class="qfill-result" id="qfill-result" role="status" aria-live="polite" hidden></div>
+        <p class="qfill-tip">붙여넣으면 바로 채워지고, 아래에서 틀린 부분만 고쳐 저장하면 돼요. 사진으로 받은 안내문은 갤러리에서 사진을 길게 눌러 글자를 복사(텍스트 추출)한 뒤 붙여넣으세요. <button type="button" class="qf-sample" id="qfill-sample">예시로 채워 보기</button></p>
       </div>
     </div>
 
     <label class="field" id="fld-name">
-      <span>학원 이름</span>
+      <span>학원 이름<em class="auto-tag" id="tag-name">자동 입력</em></span>
       <input id="f-name" type="text" maxlength="24" placeholder="예) 수학 학원, 피아노 레슨" autocomplete="off">
     </label>
 
-    <div class="field">
-      <span>과목</span>
+    <div class="field" id="fld-subject">
+      <span>과목<em class="auto-tag" id="tag-subject">자동 입력</em></span>
       <div class="chips inset" id="f-subject"></div>
     </div>
 
     <label class="field" id="fld-amount">
-      <span>월 수강료</span>
+      <span>월 수강료<em class="auto-tag" id="tag-amount">자동 입력</em></span>
       <span class="amt-wrap">
         <input id="f-amount" type="text" inputmode="numeric" placeholder="0" autocomplete="off">
         <em>원</em>
@@ -588,8 +601,8 @@ em{font-style:normal}
       </div>
     </label>
 
-    <label class="field">
-      <span>납부일</span>
+    <label class="field" id="fld-due">
+      <span>납부일<em class="auto-tag" id="tag-due">자동 입력</em></span>
       <select id="f-due"></select>
     </label>
 
@@ -1079,7 +1092,10 @@ em{font-style:normal}
   function openSheet(sel){
     closeSheets();
     $('#backdrop').classList.add('on');
-    $(sel).classList.add('on');
+    var sh = $(sel);
+    sh.classList.add('on');
+    var body = sh.querySelector('.sheet-body');
+    if(body) body.scrollTop = 0;
     document.body.style.overflow = 'hidden';
   }
 
@@ -1095,7 +1111,33 @@ em{font-style:normal}
   }
 
   /* ---------------- form ---------------- */
-  var F = { id:null, subject:'수학', child:'', pay:'', once:false, onceMonth:null };
+  var F = { id:null, subject:'수학', child:'', pay:'', once:false, onceMonth:null, orig:null };
+  var QF_KEYS = ['name','subject','amount','due'];
+  var QF_LABEL = { name:'학원 이름', subject:'과목', amount:'월 수강료', due:'납부일' };
+  var QF_WRAP = { name:'#fld-name', subject:'#fld-subject', amount:'#fld-amount', due:'#fld-due' };
+  function clearFilled(keys){
+    (keys || QF_KEYS).forEach(function(k){
+      var w = $(QF_WRAP[k]);
+      if(w) w.classList.remove('filled');
+    });
+  }
+  function markFilled(k){
+    var w = $(QF_WRAP[k]);
+    if(w) w.classList.add('filled');
+  }
+  function resetQuickFill(isEdit){
+    var ta = $('#qfill-text');
+    if(ta) ta.value = '';
+    var box = $('#qfill-result');
+    if(box){ box.hidden = true; box.innerHTML = ''; }
+    var msg = $('#qfill-msg');
+    if(msg){ msg.textContent = ''; msg.classList.remove('on'); }
+    clearFilled();
+    var sub = $('#qfill-sub');
+    if(sub) sub.textContent = isEdit
+      ? '수정 중에도 안내문·문자를 붙여넣으면 이름·과목·금액·납부일을 다시 채워요. 틀린 값만 고쳐 저장하세요.'
+      : '학원에서 온 문자를 붙여넣으면 이름·과목·금액·납부일을 채워요. 틀린 값만 고쳐 저장하세요.';
+  }
 
   function paintOnce(){
     var sw = $('#f-once');
@@ -1146,10 +1188,9 @@ em{font-style:normal}
 
   function openForm(it){
     clearErr();
-    var qf = $('#qfill');
-    if(qf){ qf.classList.remove('open'); $('#qfill-text').value = ''; $('#qfill-toggle').setAttribute('aria-expanded','false'); }
     if(it){
-      F = { id:it.id, subject:it.subject, child:it.child||'', pay:it.pay||'', once:!!it.oneTimeMonth, onceMonth:it.oneTimeMonth||null };
+      F = { id:it.id, subject:it.subject, child:it.child||'', pay:it.pay||'', once:!!it.oneTimeMonth, onceMonth:it.oneTimeMonth||null,
+            orig:{ name:it.name||'', subject:it.subject||'', amount:Number(it.amount)||0, due:Number(it.due)||0 } };
       $('#form-title').textContent = '학원 정보 수정';
       $('#f-name').value = it.name || '';
       $('#f-amount').value = it.amount ? nf(it.amount) : '';
@@ -1158,7 +1199,7 @@ em{font-style:normal}
       $('#f-delete').style.display = 'flex';
       if(F.child && children().indexOf(F.child)<0){ F.child = it.child||''; }
     } else {
-      F = { id:null, subject:'수학', child:(children()[0]||''), pay:'', once:false, onceMonth:null };
+      F = { id:null, subject:'수학', child:(children()[0]||''), pay:'', once:false, onceMonth:null, orig:null };
       $('#form-title').textContent = '학원 추가';
       $('#f-name').value = '';
       $('#f-amount').value = '';
@@ -1166,11 +1207,13 @@ em{font-style:normal}
       $('#f-memo').value = '';
       $('#f-delete').style.display = 'none';
     }
+    resetQuickFill(!!it);
     $('#f-child-custom').value = '';
     paintFormChips();
     paintOnce();
     openSheet('#sheet-form');
-    setTimeout(function(){ $('#f-name').focus({ preventScroll:true }); }, 320);
+    var sb = $('#sheet-form .sheet-body');
+    if(sb) sb.scrollTop = 0;
   }
 
   function saveForm(){
@@ -1199,6 +1242,7 @@ em{font-style:normal}
     var wasNew = !F.id;
     var wasOnce = !!F.once;
     F.id = null;
+    F.orig = null;
     closeSheets();
     render();
     toast(wasNew ? (wasOnce ? '1회 비용으로 추가했어요' : '학원을 추가했어요') : '저장했어요');
@@ -1520,7 +1564,7 @@ em{font-style:normal}
     if(el.hasAttribute('data-tab')){ setTab(el.getAttribute('data-tab')); return; }
     if(el.hasAttribute('data-close')){ closeSheets(); return; }
 
-    if(el.hasAttribute('data-fsubj')){ F.subject = el.getAttribute('data-fsubj'); paintFormChips(); return; }
+    if(el.hasAttribute('data-fsubj')){ F.subject = el.getAttribute('data-fsubj'); clearFilled(['subject']); paintFormChips(); return; }
     if(el.hasAttribute('data-fchild')){ F.child = el.getAttribute('data-fchild'); paintFormChips(); return; }
     if(el.hasAttribute('data-fpay')){ F.pay = el.getAttribute('data-fpay'); paintFormChips(); return; }
     if(el.hasAttribute('data-quick')){
@@ -1528,9 +1572,10 @@ em{font-style:normal}
       var nv = cur + Number(el.getAttribute('data-quick'));
       $('#f-amount').value = nf(nv);
       $('#fld-amount').classList.remove('bad');
+      clearFilled(['amount']);
       return;
     }
-    if(el.hasAttribute('data-amtclear')){ $('#f-amount').value = ''; return; }
+    if(el.hasAttribute('data-amtclear')){ $('#f-amount').value = ''; clearFilled(['amount']); return; }
 
     if(el.hasAttribute('data-act')){
       var act = el.getAttribute('data-act');
@@ -1580,23 +1625,102 @@ em{font-style:normal}
     if(b) doCopy($('#share-copy').dataset.scope || 'month');
   });
 
-  // quick fill (안내문·문자 붙여넣기)
-  $('#qfill-toggle').addEventListener('click', function(){
-    var w = $('#qfill');
-    var on = !w.classList.contains('open');
-    w.classList.toggle('open', on);
-    this.setAttribute('aria-expanded', on ? 'true' : 'false');
-    if(on) setTimeout(function(){ $('#qfill-text').focus({ preventScroll:true }); }, 120);
-  });
+  // quick fill (안내문·문자 붙여넣기) — 추가·수정 화면 모두 항상 펼쳐진 채로 시작
+  function applyQuickFill(raw){
+    var msg = $('#qfill-msg');
+    msg.textContent = '';
+    msg.classList.remove('on');
+    var txt = String(raw == null ? $('#qfill-text').value : raw).trim();
+    if(!txt){
+      msg.textContent = '안내문이나 문자를 먼저 붙여넣어 주세요.';
+      msg.classList.add('on');
+      toast('안내문이나 문자를 먼저 붙여넣어 주세요');
+      return false;
+    }
+    var r = parseNotice(txt);
+    var isEdit = !!F.id;
+    var orig = F.orig || null;
+    var rows = [], filledKeys = [];
+    clearFilled();
+
+    if(r.name){
+      $('#f-name').value = r.name;
+      $('#fld-name').classList.remove('bad');
+      markFilled('name'); filledKeys.push('name');
+      rows.push({ label:QF_LABEL.name, to:r.name,
+        from:(isEdit && orig && orig.name && orig.name !== r.name) ? orig.name : '' });
+    }
+    if(r.subject){
+      F.subject = r.subject;
+      paintFormChips();
+      markFilled('subject'); filledKeys.push('subject');
+      rows.push({ label:QF_LABEL.subject, to:r.subject,
+        from:(isEdit && orig && orig.subject && orig.subject !== r.subject) ? orig.subject : '' });
+    }
+    if(r.amount){
+      $('#f-amount').value = nf(r.amount);
+      $('#fld-amount').classList.remove('bad');
+      markFilled('amount'); filledKeys.push('amount');
+      rows.push({ label:QF_LABEL.amount, to:nf(r.amount) + '원',
+        from:(isEdit && orig && Number(orig.amount) && Number(orig.amount) !== Number(r.amount)) ? (nf(orig.amount) + '원') : '' });
+    }
+    if(r.due){
+      $('#f-due').value = String(r.due);
+      markFilled('due'); filledKeys.push('due');
+      rows.push({ label:QF_LABEL.due, to:r.due + '일',
+        from:(isEdit && orig && Number(orig.due) && Number(orig.due) !== Number(r.due)) ? (orig.due + '일') : '' });
+    }
+
+    var box = $('#qfill-result');
+    if(!filledKeys.length){
+      box.hidden = true; box.innerHTML = '';
+      msg.textContent = '안내문에서 학원 이름·금액을 찾지 못했어요. 학원 이름과 금액이 들어간 문자를 붙여넣거나 아래 입력칸에 직접 넣어 주세요.';
+      msg.classList.add('on');
+      toast('못 알아봤어요. 이름과 금액을 직접 입력해 주세요');
+      return false;
+    }
+
+    var html = '<div class="qfr-h">✨ 안내문에서 ' + filledKeys.length + '가지를 채웠어요</div>';
+    rows.forEach(function(row){
+      html += '<div class="qfr-row"><span class="qfr-k">' + esc(row.label) + '</span><span class="qfr-v">' +
+        (row.from ? '<span class="old">' + esc(row.from) + '</span> → ' + esc(row.to) + '<span class="chg">바뀜</span>' : esc(row.to)) +
+        '</span></div>';
+    });
+    var note;
+    if(isEdit){
+      var kept = [];
+      if(filledKeys.indexOf('name') < 0 && orig && orig.name) kept.push('학원 이름');
+      if(filledKeys.indexOf('subject') < 0 && orig && orig.subject) kept.push('과목');
+      if(filledKeys.indexOf('amount') < 0 && orig && orig.amount) kept.push('월 수강료');
+      if(filledKeys.indexOf('due') < 0 && orig && orig.due) kept.push('납부일');
+      note = '틀린 부분만 아래 입력칸에서 고쳐 저장하세요.' +
+        (kept.length ? ' 안내문에서 찾지 못한 ' + kept.join('·') + '은(는) 기존 값을 그대로 두었어요.' : ' 자녀·결제수단·메모·1회 설정도 그대로예요.');
+    } else {
+      var missing = [];
+      if(filledKeys.indexOf('name') < 0) missing.push('학원 이름');
+      if(filledKeys.indexOf('subject') < 0) missing.push('과목');
+      if(filledKeys.indexOf('amount') < 0) missing.push('월 수강료');
+      if(filledKeys.indexOf('due') < 0) missing.push('납부일');
+      note = '틀린 부분만 아래 입력칸에서 고쳐 저장하세요.' + (missing.length ? ' 못 알아본 ' + missing.join('·') + '은(는) 직접 넣어 주세요.' : '');
+    }
+    html += '<p class="qfr-note">' + note + '</p>';
+    box.innerHTML = html;
+    box.hidden = false;
+    toast('안내문에서 ' + filledKeys.length + '가지를 채웠어요');
+    return true;
+  }
+
   $('#qfill-sample').addEventListener('click', function(){
-    $('#qfill-text').value = '[수학 학원] 안녕하세요. 12월 수강료 420,000원을 12월 5일까지 납부해 주세요.';
-    $('#qfill-text').focus();
+    var ta = $('#qfill-text');
+    ta.value = '[수학 학원] 안녕하세요. 12월 수강료 420,000원을 12월 5일까지 납부해 주세요.';
+    ta.focus();
+    applyQuickFill(ta.value);
   });
   $('#qfill-paste').addEventListener('click', function(){
     var ta = $('#qfill-text');
     if(navigator.clipboard && navigator.clipboard.readText){
       navigator.clipboard.readText().then(function(txt){
-        if(txt && txt.trim()){ ta.value = txt.trim(); toast('붙여넣었어요. 「자동으로 채우기」를 눌러 주세요'); }
+        if(txt && txt.trim()){ ta.value = txt.trim(); applyQuickFill(ta.value); }
         else toast('클립보드에 글자가 없어요');
       }).catch(function(){
         toast('클립보드를 못 읽었어요. 입력창을 길게 눌러 붙여넣어 주세요');
@@ -1608,32 +1732,28 @@ em{font-style:normal}
     }
   });
   $('#qfill-run').addEventListener('click', function(){
-    var txt = $('#qfill-text').value.trim();
-    if(!txt){ toast('안내문이나 문자를 먼저 붙여넣어 주세요'); $('#qfill-text').focus(); return; }
-    var r = parseNotice(txt);
-    var filled = [];
-    if(r.name){ $('#f-name').value = r.name; filled.push('이름'); $('#fld-name').classList.remove('bad'); }
-    if(r.amount){ $('#f-amount').value = nf(r.amount); filled.push('금액'); $('#fld-amount').classList.remove('bad'); }
-    if(r.due){ $('#f-due').value = String(r.due); filled.push('납부일'); }
-    if(r.subject){ F.subject = r.subject; paintFormChips(); filled.push('과목'); }
-    if(filled.length){
-      $('#f-err').textContent = '';
-      $('#qfill').classList.remove('open');
-      $('#qfill-toggle').setAttribute('aria-expanded', 'false');
-      toast('안내문에서 ' + filled.join('·') + '을 채웠어요. 틀린 부분만 고쳐 주세요');
-    } else {
-      toast('못 알아봤어요. 이름과 금액을 직접 입력해 주세요');
-    }
+    applyQuickFill($('#qfill-text').value);
   });
+  $('#qfill-text').addEventListener('paste', function(){
+    var ta = this;
+    setTimeout(function(){ if(ta.value && ta.value.trim()) applyQuickFill(ta.value); }, 0);
+  });
+  $('#qfill-text').addEventListener('input', function(){
+    var msg = $('#qfill-msg');
+    if(msg){ msg.textContent = ''; msg.classList.remove('on'); }
+  });
+  $('#f-due').addEventListener('change', function(){ clearFilled(['due']); });
 
   // money input formatting
   $('#f-amount').addEventListener('input', function(){
     var d = this.value.replace(/[^\d]/g,'').slice(0,9);
     this.value = d ? nf(Number(d)) : '';
     if(d) $('#fld-amount').classList.remove('bad');
+    clearFilled(['amount']);
   });
   $('#f-name').addEventListener('input', function(){
     if(this.value.trim()) $('#fld-name').classList.remove('bad');
+    clearFilled(['name']);
   });
 
   // due select
